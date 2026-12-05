@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ChemicalSandbox.App</RootNamespace>
+    <AssemblyName>ChemicalSandbox</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- Lets the project also compile on macOS/Linux build machines (it still only runs on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- WPF0001: the Fluent ThemeMode API is marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChemicalSandbox.Core\ChemicalSandbox.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Every image dropped into Assets is compiled into the .exe automatically. -->
+    <Resource Include="Assets\**\*.png;Assets\**\*.jpg;Assets\app.ico" />
+  </ItemGroup>
+
+</Project>

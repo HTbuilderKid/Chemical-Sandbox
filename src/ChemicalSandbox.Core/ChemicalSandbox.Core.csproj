@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Chemistry logic, data and storage. No WPF code here, so it can be unit-tested anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ChemicalSandbox.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Chemical and reaction data. Copied next to the .exe so it can be edited without recompiling. -->
+    <None Include="Data\*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="Data" />
+  </ItemGroup>
+
+</Project>
