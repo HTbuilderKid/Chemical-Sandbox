@@ -39,9 +39,11 @@ public partial class PhScaleBar : UserControl
             Marker.Visibility = Visibility.Collapsed;
             return;
         }
+        // Slide only when the marker is already showing; otherwise jump straight to the position.
+        var wasVisible = Marker.Visibility == Visibility.Visible && !double.IsNaN(Canvas.GetLeft(Marker));
         Marker.Visibility = Visibility.Visible;
         var x = Math.Clamp(Ph, 0, 14) / 14 * ActualWidth - 7;
-        if (animate)
+        if (animate && wasVisible)
         {
             Marker.BeginAnimation(Canvas.LeftProperty, new DoubleAnimation(x, TimeSpan.FromSeconds(0.6)) { EasingFunction = new CubicEase() });
         }

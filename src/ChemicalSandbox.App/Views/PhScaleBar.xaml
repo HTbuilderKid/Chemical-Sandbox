@@ -9,7 +9,7 @@
         </Grid.RowDefinitions>
 
         <Canvas x:Name="MarkerCanvas" Grid.Row="0" ClipToBounds="False">
-            <Path x:Name="Marker" Data="M 0,0 L 14,0 L 7,9 Z" Canvas.Top="2"
+            <Path x:Name="Marker" Data="M 0,0 L 14,0 L 7,9 Z" Canvas.Left="0" Canvas.Top="2"
                   Fill="{DynamicResource TextFillColorPrimaryBrush}" Visibility="Collapsed" />
         </Canvas>
         <Border x:Name="Bar" Grid.Row="1" CornerRadius="7" />
